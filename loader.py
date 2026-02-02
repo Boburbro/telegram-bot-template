@@ -8,6 +8,8 @@ l10n = L10n(lang_code=LANG_CODE)
 
 _outgoing_limiter = OutgoingRateLimiter()
 
-bot = AsyncTeleBot(BOT_TOKEN, exception_handler=ExceptionHandler(), parse_mode=None)
+from telebot.asyncio_storage import StateMemoryStorage
+
+bot = AsyncTeleBot(BOT_TOKEN, exception_handler=ExceptionHandler(), parse_mode=None, state_storage=StateMemoryStorage())
 
 patch_outgoing(bot, _outgoing_limiter)

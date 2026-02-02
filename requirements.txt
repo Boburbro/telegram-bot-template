@@ -1,4 +1,6 @@
 aiohttp==3.13.3
 environs==14.5.0
 pyTelegramBotAPI==4.29.1
+sqlalchemy==2.0.46
+asyncpg==0.31.0
 

@@ -8,7 +8,6 @@ async def set_my_commands():
         [
             BotCommand("start", "Botni qayta ishga tushirish"),
             BotCommand("help", "Yordam va qo'llanma"),
-            BotCommand("settings", "Sozlamalar"),
         ],
         language_code="uz",
     )
