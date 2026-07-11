@@ -55,6 +55,35 @@ ip=localhost
 - `LANG_CODE` – default til: `uz` / `en` / `ru`
 - `ip` – ixtiyoriy (hozircha faqat config’da bor; webhook/server uchun ishlatishingiz mumkin)
 
+## Ma'lumotlar bazasi va Migratsiyalar (Alembic)
+
+Ushbu shablonda ma'lumotlar bazasi sxemasini boshqarish va versiyalash (SQL version control) uchun **Alembic** o'rnatilgan.
+
+### Birinchi marta migratsiyani sozlash:
+1. `.env` faylida ma'lumotlar bazasi sozlamalarini (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_HOST`, `DB_PORT`) sozlang.
+2. Dastlabki migratsiya faylini (revision) yaratish:
+   ```bash
+   alembic revision --autogenerate -m "initial_migration"
+   ```
+3. Migratsiyani bazaga qo'llash (jadvallarni yaratish):
+   ```bash
+   alembic upgrade head
+   ```
+
+### Yangi model qo'shilganda yoki o'zgartirilganda:
+1. [data/models.py](data/models.py) faylida modelingizni yaratasiz yoki tahrirlaysiz.
+2. Yangi o'zgarishlar uchun migratsiya faylini yaratasiz:
+   ```bash
+   alembic revision --autogenerate -m "describe_changes"
+   ```
+3. O'zgarishlarni bazaga qo'llaysiz:
+   ```bash
+   alembic upgrade head
+   ```
+
+> [!NOTE]
+> Bot ishga tushganda `utils/db_init.py` avtomatik ravishda `Base.metadata.create_all` ni ishga tushirishi mumkin. Lekin migratsiyalar to'g'ri ishlashi uchun uni o'chirib, barcha jadvallarni Alembic orqali boshqarish tavsiya etiladi.
+
 ## Arxitektura (qisqacha)
 
 - Bot instance: [loader.py](loader.py)
